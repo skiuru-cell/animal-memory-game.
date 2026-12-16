@@ -2,48 +2,57 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kids Play Hub</title>
   <style>
     * {
       box-sizing: border-box;
       user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+      font-family: "Comic Sans MS", "Trebuchet MS", system-ui, -apple-system, sans-serif;
       background: linear-gradient(180deg, #8be9fd 0%, #c8f7c5 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
       color: #2b3a55;
     }
 
     .topbar {
       width: 100%;
-      max-width: 680px;
+      max-width: 640px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .pill {
       background: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 1.1rem;
+      padding: 9px 14px;
+      font-size: clamp(0.95rem, 3.5vw, 1.1rem);
       font-weight: bold;
       font-family: inherit;
       color: #2b3a55;
       box-shadow: 0 4px 0 #cbd5e1;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .pill:active {
@@ -55,17 +64,26 @@
       display: none !important;
     }
 
+    section {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     h1 {
-      margin: 8px 0 6px;
-      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      margin: 4px 0 4px;
+      font-size: clamp(1.55rem, 5.5vw, 2.4rem);
       text-align: center;
+      line-height: 1.2;
     }
 
     .subtitle {
-      font-size: 1.2rem;
+      font-size: clamp(1rem, 3.8vw, 1.2rem);
       font-weight: bold;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       min-height: 1.5em;
     }
 
@@ -73,23 +91,22 @@
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      gap: 16px;
       width: 100%;
-      max-width: 620px;
-      margin-top: 10px;
+      margin-top: 6px;
     }
 
     .game-card {
       border: none;
-      border-radius: 26px;
-      padding: 26px 20px;
+      border-radius: 24px;
+      padding: 22px 18px;
       font-family: inherit;
       color: #ffffff;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       transition: transform 0.15s ease;
     }
 
@@ -99,42 +116,44 @@
 
     .game-card.match-theme {
       background: #ff9f1c;
-      box-shadow: 0 8px 0 #d97706;
+      box-shadow: 0 7px 0 #d97706;
     }
 
     .game-card.odd-theme {
       background: #8338ec;
-      box-shadow: 0 8px 0 #5e17eb;
+      box-shadow: 0 7px 0 #5e17eb;
     }
 
     .game-card .big-icon {
-      font-size: 3.6rem;
+      font-size: clamp(2.8rem, 9vw, 3.5rem);
     }
 
     .game-card .title {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: bold;
     }
 
     .game-card .desc {
-      font-size: 1rem;
+      font-size: 0.98rem;
       opacity: 0.95;
+      text-align: center;
     }
 
     /* Level Selector */
     .level-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      width: 100%;
     }
 
     .lvl-btn {
       border: none;
       border-radius: 999px;
-      padding: 10px 20px;
-      font-size: 1.05rem;
+      padding: 8px 15px;
+      font-size: clamp(0.9rem, 3.4vw, 1.05rem);
       font-weight: bold;
       font-family: inherit;
       background: #ffffff;
@@ -152,39 +171,35 @@
     /* Memory Match Board */
     .board {
       display: grid;
-      gap: 12px;
+      grid-template-columns: repeat(4, minmax(64px, 115px));
+      gap: 10px;
       justify-content: center;
       width: 100%;
-      max-width: 560px;
     }
 
-    .board.cols-4 {
-      grid-template-columns: repeat(4, minmax(68px, 115px));
-    }
-
-    @media (max-width: 440px) {
-      .board.cols-4 {
-        grid-template-columns: repeat(4, minmax(64px, 82px));
-        gap: 9px;
+    @media (max-width: 400px) {
+      .board {
+        grid-template-columns: repeat(4, minmax(60px, 78px));
+        gap: 8px;
       }
     }
 
     .card {
       aspect-ratio: 1 / 1;
       border: none;
-      border-radius: 18px;
+      border-radius: 16px;
       background: #ffb703;
-      box-shadow: 0 6px 0 #d98200;
-      font-size: clamp(2rem, 6vw, 3.2rem);
+      box-shadow: 0 5px 0 #d98200;
+      font-size: clamp(1.8rem, 6.5vw, 3rem);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.12s ease, background 0.2s ease;
     }
 
     .card:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .card.face-down span {
@@ -193,80 +208,127 @@
 
     .card.face-down::after {
       content: "⭐";
-      font-size: clamp(1.7rem, 5vw, 2.5rem);
+      font-size: clamp(1.5rem, 5vw, 2.3rem);
     }
 
     .card.open {
       background: #ffffff;
-      box-shadow: 0 6px 0 #cbd5e1;
+      box-shadow: 0 5px 0 #cbd5e1;
     }
 
     .card.matched {
       background: #9ef01a;
-      box-shadow: 0 6px 0 #70e000;
+      box-shadow: 0 5px 0 #70e000;
       cursor: default;
     }
 
-    /* Odd One Out Grid */
+    /* Focus Timer Bar (Odd One Out) */
+    .timer-wrap {
+      width: 100%;
+      max-width: 420px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-track {
+      flex: 1;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: #06d6a0;
+      border-radius: 999px;
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+
+    .timer-label {
+      font-weight: bold;
+      font-size: 1.05rem;
+      min-width: 54px;
+      text-align: right;
+    }
+
+    /* Odd One Out Responsive Grid */
     .odd-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 145px));
-      gap: 16px;
+      gap: 12px;
       justify-content: center;
       width: 100%;
-      max-width: 520px;
-      margin-top: 8px;
+      max-width: 460px;
+    }
+
+    .odd-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(84px, 130px));
+    }
+
+    .odd-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(110px, 145px));
     }
 
     .odd-btn {
       aspect-ratio: 1 / 1;
       border: none;
-      border-radius: 24px;
+      border-radius: 22px;
       background: #ffffff;
-      box-shadow: 0 7px 0 #cbd5e1;
-      font-size: clamp(3rem, 8vw, 4.2rem);
+      box-shadow: 0 6px 0 #cbd5e1;
+      font-size: clamp(2.6rem, 9vw, 4rem);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.12s ease, background 0.2s ease;
     }
 
     .odd-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .odd-btn.correct {
       background: #9ef01a;
-      box-shadow: 0 7px 0 #70e000;
+      box-shadow: 0 6px 0 #70e000;
     }
 
     .odd-btn.wrong {
       background: #ffccd5;
-      box-shadow: 0 7px 0 #ff8fa3;
+      box-shadow: 0 6px 0 #ff8fa3;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 18px;
     }
 
     .action-btn {
-      margin-top: 22px;
-      padding: 14px 28px;
-      font-size: 1.25rem;
+      padding: 12px 22px;
+      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
       font-weight: bold;
       font-family: inherit;
       color: #ffffff;
       background: #ff595e;
       border: none;
       border-radius: 999px;
-      box-shadow: 0 6px 0 #c92a2a;
+      box-shadow: 0 5px 0 #c92a2a;
       cursor: pointer;
     }
 
     .action-btn.next {
       background: #118ab2;
-      box-shadow: 0 6px 0 #075985;
+      box-shadow: 0 5px 0 #075985;
     }
 
     .action-btn:active {
-      transform: translateY(3px);
+      transform: translateY(2px);
     }
   </style>
 </head>
@@ -275,7 +337,7 @@
   <div class="topbar">
     <button class="pill hidden" id="homeBtn">🏠 Games</button>
     <div class="pill" id="starBadge">⭐ Stars: 0</div>
-    <button class="pill" id="soundBtn">🔊 Sound On</button>
+    <button class="pill" id="soundBtn">🔊 Sound</button>
   </div>
 
   <!-- SCREEN 1: HOME MENU -->
@@ -290,9 +352,9 @@
       </button>
 
       <button class="game-card odd-theme" id="openOddBtn">
-        <span class="big-icon">🐶🐶🐱</span>
+        <span class="big-icon">🍎🍎🍏</span>
         <span class="title">Odd One Out</span>
-        <span class="desc">3 Levels • Spot the different one</span>
+        <span class="desc">Timed Focus • Spot the tricky one!</span>
       </button>
     </div>
   </section>
@@ -306,32 +368,41 @@
       <button class="lvl-btn" data-lvl="3">Level 3 (Hard)</button>
     </div>
     <div class="subtitle" id="matchStatus">Tap two stars to find twins!</div>
-    <div class="board cols-4" id="board"></div>
-    <div style="text-align: center;">
-      <button class="action-btn" id="matchResetBtn">🔄 Restart Level</button>
+    <div class="board" id="board"></div>
+    <div class="btn-row">
+      <button class="action-btn" id="matchResetBtn">🔄 Restart</button>
       <button class="action-btn next hidden" id="matchNextBtn">➡️ Next Level</button>
     </div>
   </section>
 
-  <!-- SCREEN 3: MULTI-LEVEL ODD ONE OUT -->
+  <!-- SCREEN 3: TIMED & RELATABLE ODD ONE OUT -->
   <section id="oddScreen" class="hidden">
     <h1 id="oddTitle">🔍 Odd One Out</h1>
     <div class="level-bar" id="oddLevelBar">
-      <button class="lvl-btn active" data-lvl="1">Level 1 (3 Cards)</button>
-      <button class="lvl-btn" data-lvl="2">Level 2 (4 Cards)</button>
-      <button class="lvl-btn" data-lvl="3">Level 3 (6 Cards)</button>
+      <button class="lvl-btn active" data-lvl="1">Level 1 (8s)</button>
+      <button class="lvl-btn" data-lvl="2">Level 2 (6s)</button>
+      <button class="lvl-btn" data-lvl="3">Level 3 (5s)</button>
     </div>
-    <div class="subtitle" id="oddStatus">Tap the one that is different!</div>
-    <div class="odd-grid" id="oddGrid"></div>
-    <div style="text-align: center;">
-      <button class="action-btn next" id="oddNextBtn">➡️ New Puzzle</button>
+    <div class="subtitle" id="oddStatus">Quick! Spot the one that is different!</div>
+
+    <div class="timer-wrap">
+      <div class="timer-track">
+        <div class="timer-fill" id="timerFill"></div>
+      </div>
+      <div class="timer-label" id="timerLabel">8.0s</div>
+    </div>
+
+    <div class="odd-grid cols-3" id="oddGrid"></div>
+
+    <div class="btn-row">
+      <button class="action-btn next" id="oddNextBtn">➡️ Next Puzzle</button>
     </div>
   </section>
 
   <script>
-    // Shared State
     let stars = 0;
     let soundOn = true;
+    let oddTimerInterval = null;
 
     const starBadge = document.getElementById("starBadge");
     const soundBtn = document.getElementById("soundBtn");
@@ -346,7 +417,7 @@
       starBadge.textContent = `⭐ Stars: ${stars}`;
     }
 
-    function playTone(freq, duration = 0.18) {
+    function playTone(freq, duration = 0.16) {
       if (!soundOn) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -365,10 +436,18 @@
 
     soundBtn.addEventListener("click", () => {
       soundOn = !soundOn;
-      soundBtn.textContent = soundOn ? "🔊 Sound On" : "🔇 Sound Off";
+      soundBtn.textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
     });
 
+    function clearOddTimer() {
+      if (oddTimerInterval) {
+        clearInterval(oddTimerInterval);
+        oddTimerInterval = null;
+      }
+    }
+
     function showScreen(screen) {
+      clearOddTimer();
       homeScreen.classList.add("hidden");
       matchScreen.classList.add("hidden");
       oddScreen.classList.add("hidden");
@@ -392,18 +471,18 @@
     const matchLevels = {
       1: {
         title: "🐾 Level 1: Animals",
-        items: ["🐶", "🐱", "🐸", "🦁"], // 4 pairs = 8 cards
-        flipDelay: 1050
+        items: ["🐶", "🐱", "🐸", "🦁"],
+        flipDelay: 1000
       },
       2: {
         title: "🍓 Level 2: Yummy Fruits",
-        items: ["🍎", "🍌", "🍇", "🍓", "🍉", "🍍"], // 6 pairs = 12 cards
-        flipDelay: 900
+        items: ["🍎", "🍌", "🍇", "🍓", "🍉", "🍍"],
+        flipDelay: 850
       },
       3: {
         title: "🚀 Level 3: Super Challenge",
-        items: ["🚗", "🚒", "🚜", "✈️", "🚂", "🚀", "🚁", "⛵"], // 8 pairs = 16 cards
-        flipDelay: 750
+        items: ["🚗", "🚒", "🚜", "✈️", "🚂", "🚀", "🚁", "⛵"],
+        flipDelay: 700
       }
     };
 
@@ -513,42 +592,123 @@
       startMatchLevel(1);
     });
 
-    // ==========================
-    // GAME 2: ODD ONE OUT (3 LEVELS)
-    // ==========================
-    const oddPairs = [
-      ["🐶", "🐱"], ["🍎", "🍌"], ["🚗", "✈️"], ["🌞", "🌙"],
-      ["🐸", "🐷"], ["🍓", "🍇"], ["⚽", "🏀"], ["🦋", "🐝"],
-      ["🌺", "🌵"], ["🍦", "🍕"], ["🐢", "🐙"], ["🎈", "🎁"]
-    ];
+    // ==============================================
+    // GAME 2: TIMED & RELATABLE ODD ONE OUT
+    // ==============================================
+    const oddLevels = {
+      1: {
+        cards: 3,
+        colsClass: "cols-3",
+        seconds: 8,
+        // Clear, familiar everyday contrasts for 4-year-olds
+        pairs: [
+          ["🍎", "🍌"], ["🐶", "🐱"], ["🚗", "✈️"], ["🌞", "🌙"],
+          ["🐸", "🐷"], ["⚽", "🎈"], ["🍓", "🍍"], ["🐟", "🐢"]
+        ]
+      },
+      2: {
+        cards: 4,
+        colsClass: "cols-2",
+        seconds: 6,
+        // Closer relatable pairs (same color or category)
+        pairs: [
+          ["🍎", "🍏"], ["🐯", "🦁"], ["😄", "😜"], ["🚗", "🚕"],
+          ["🌻", "🌞"], ["🍓", "🍅"], ["🐻", "🐼"], ["🍦", "🧁"]
+        ]
+      },
+      3: {
+        cards: 6,
+        colsClass: "cols-3",
+        seconds: 5,
+        // Subtle lookalike pairs that require sharp focus in 5 seconds
+        pairs: [
+          ["😀", "😁"], ["🍏", "🍐"], ["🦊", "🐱"], ["🌕", "🟡"],
+          ["🐭", "🐨"], ["🍪", "🍩"], ["🐝", "🦋"], ["🚌", "🚐"]
+        ]
+      }
+    };
 
     let currentOddLevel = 1;
     let oddSolved = false;
+    let lastOddPairIndex = -1;
 
     const oddGrid = document.getElementById("oddGrid");
     const oddStatus = document.getElementById("oddStatus");
     const oddNextBtn = document.getElementById("oddNextBtn");
+    const timerFill = document.getElementById("timerFill");
+    const timerLabel = document.getElementById("timerLabel");
+
+    function startOddTimer(totalSeconds, oddEmoji) {
+      clearOddTimer();
+      const startTime = Date.now();
+      const durationMs = totalSeconds * 1000;
+
+      timerFill.style.width = "100%";
+      timerFill.style.backgroundColor = "#06d6a0";
+      timerLabel.textContent = `${totalSeconds.toFixed(1)}s`;
+
+      oddTimerInterval = setInterval(() => {
+        if (oddSolved) {
+          clearOddTimer();
+          return;
+        }
+
+        const elapsed = Date.now() - startTime;
+        const remainingMs = Math.max(0, durationMs - elapsed);
+        const pct = (remainingMs / durationMs) * 100;
+
+        timerFill.style.width = `${pct}%`;
+        timerLabel.textContent = `${(remainingMs / 1000).toFixed(1)}s`;
+
+        if (pct <= 30) {
+          timerFill.style.backgroundColor = "#ff595e";
+        } else if (pct <= 60) {
+          timerFill.style.backgroundColor = "#ffb703";
+        }
+
+        if (remainingMs <= 0) {
+          clearOddTimer();
+          oddSolved = true;
+          playTone(220, 0.25);
+          oddStatus.textContent = `⏰ Time's up! Look, it was ${oddEmoji}!`;
+
+          document.querySelectorAll("#oddGrid .odd-btn").forEach((btn) => {
+            if (btn.textContent === oddEmoji) {
+              btn.classList.add("correct");
+            }
+          });
+        }
+      }, 80);
+    }
 
     function startOddPuzzle(lvl) {
       currentOddLevel = lvl;
       oddSolved = false;
+      const cfg = oddLevels[lvl];
 
       document.querySelectorAll("#oddLevelBar .lvl-btn").forEach((b) => {
         b.classList.toggle("active", Number(b.dataset.lvl) === lvl);
       });
 
-      const totalCards = lvl === 1 ? 3 : lvl === 2 ? 4 : 6;
-      const pair = oddPairs[Math.floor(Math.random() * oddPairs.length)];
+      oddGrid.className = `odd-grid ${cfg.colsClass}`;
+
+      let pairIdx = Math.floor(Math.random() * cfg.pairs.length);
+      if (pairIdx === lastOddPairIndex && cfg.pairs.length > 1) {
+        pairIdx = (pairIdx + 1) % cfg.pairs.length;
+      }
+      lastOddPairIndex = pairIdx;
+
+      const pair = cfg.pairs[pairIdx];
       const flipOrder = Math.random() > 0.5;
       const sameEmoji = flipOrder ? pair[0] : pair[1];
       const oddEmoji = flipOrder ? pair[1] : pair[0];
 
-      const choices = Array(totalCards - 1).fill(sameEmoji);
+      const choices = Array(cfg.cards - 1).fill(sameEmoji);
       choices.push(oddEmoji);
       shuffle(choices);
 
       oddGrid.innerHTML = "";
-      oddStatus.textContent = "Tap the one that is different!";
+      oddStatus.textContent = `Quick! Spot the odd one in ${cfg.seconds}s!`;
 
       choices.forEach((emoji) => {
         const btn = document.createElement("button");
@@ -559,19 +719,22 @@
           if (oddSolved) return;
           if (emoji === oddEmoji) {
             oddSolved = true;
+            clearOddTimer();
             btn.classList.add("correct");
             addStars(1);
             playTone(720, 0.25);
-            oddStatus.textContent = `🎉 Great eye! ${oddEmoji} is different! (+1 ⭐)`;
+            oddStatus.textContent = `🎉 Sharp eyes! ${oddEmoji} is different! (+1 ⭐)`;
           } else {
             btn.classList.add("wrong");
-            playTone(260, 0.15);
-            oddStatus.textContent = "Not that one—look closely!";
+            playTone(260, 0.14);
+            oddStatus.textContent = "Look closer—try another one!";
           }
         });
 
         oddGrid.appendChild(btn);
       });
+
+      startOddTimer(cfg.seconds, oddEmoji);
     }
 
     document.querySelectorAll("#oddLevelBar .lvl-btn").forEach((btn) => {
